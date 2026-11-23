@@ -16,6 +16,7 @@ import {
   preferredMicrophoneInput,
   rememberMicrophones,
 } from "../../lib/microphonePriority";
+import { playVoiceInputCue } from "../../native/voiceInputCue";
 import { getLocalVoiceTranscriber } from "../../native/voiceTranscription";
 import { createVoiceRecorder } from "../../native/voiceRecorder";
 import { mobilePreferencesAtom, saveMobilePreferences } from "../../state/preferences";
@@ -177,6 +178,7 @@ export const voiceInputAtom = Atom.make((get) => {
       return transcriber === "checking" ? null : transcriber;
     },
     requestPermission: permission.requestPermission,
+    playRecordingCue: playVoiceInputCue,
     configureRecording: async () => {
       const token = acquireAudioSession("recording");
       audioToken = token;

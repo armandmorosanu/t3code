@@ -39,6 +39,7 @@ import {
   readRawAudioChoice,
   useRawAudioChoice,
 } from "./voiceConsent";
+import { playVoiceInputCue } from "./voiceInputCue";
 import { getMessages, msg, useMessages } from "gt-react";
 import { translatableError } from "@t3tools/client-runtime/errors";
 
@@ -269,6 +270,7 @@ export class VoiceInputSession {
       getTranscriber: () => (key.grantId ? platform.transcriber : null),
       requestPermission: async () => ({ granted: true, canAskAgain: true }),
       configureRecording: async () => undefined,
+      playRecordingCue: playVoiceInputCue,
       releaseRecording: async () => platform.cancelRecording(),
       deleteRecording: platform.deleteRecording,
       postProcess,
