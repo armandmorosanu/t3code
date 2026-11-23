@@ -101,10 +101,8 @@ export type ThemeSyntax = Readonly<
     Readonly<{ color?: string; font_style?: "italic" | "normal"; font_weight?: 400 | 700 }>
   >
 >;
-export type ThemeBackdropShader = "nimbus";
 export type ThemeBackdrop = Readonly<{
-  shader?: ThemeBackdropShader | undefined;
-  glsl?: string | undefined;
+  glsl: string;
   fps?: number | undefined;
   opacity?: number | undefined;
 }>;
