@@ -9,6 +9,7 @@ import type {
   ScopedThreadRef,
   ServerProviderSkill,
   ServerProviderSlashCommand,
+  UserCommandSummary,
 } from "@t3tools/contracts";
 import type { ComposerTriggerKind } from "@t3tools/shared/composerTrigger";
 import { formatProviderSkillDisplayName } from "@t3tools/shared/inlineSkills";
@@ -74,6 +75,13 @@ export type ComposerCommandItem =
     }
   | {
       readonly id: string;
+      readonly type: "user-command";
+      readonly command: UserCommandSummary;
+      readonly label: string;
+      readonly description: string;
+    }
+  | {
+      readonly id: string;
       readonly type: "skill";
       readonly skill: ServerProviderSkill;
       readonly label: string;
@@ -129,6 +137,7 @@ function itemIcon(item: ComposerCommandItem, m: M): AppSymbolName | null {
       return pullRequestStatus(item.pullRequest, m).icon;
     case "slash-command":
     case "provider-slash-command":
+    case "user-command":
       return "terminal";
     case "skill":
       return SKILL_SOURCE_SYMBOL_BY_KIND[resolveProviderSkillSourceKind(item.skill)];
