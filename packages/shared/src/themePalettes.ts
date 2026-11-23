@@ -102,7 +102,13 @@ export type ThemeSyntax = Readonly<
   >
 >;
 export type ThemeBackdrop = Readonly<{
-  glsl: string;
+  glsl?: string | undefined;
+  wgsl?: string | undefined;
+  hdr?: boolean | undefined;
+  hdrPeak?: number | undefined;
+  cellSize?: readonly [number, number] | undefined;
+  glyphScale?: number | undefined;
+  glyphs?: ReadonlyArray<string> | undefined;
   fps?: number | undefined;
   opacity?: number | undefined;
 }>;
