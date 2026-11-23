@@ -101,6 +101,13 @@ export type ThemeSyntax = Readonly<
     Readonly<{ color?: string; font_style?: "italic" | "normal"; font_weight?: 400 | 700 }>
   >
 >;
+export type ThemeBackdropShader = "nimbus";
+export type ThemeBackdrop = Readonly<{
+  shader?: ThemeBackdropShader | undefined;
+  glsl?: string | undefined;
+  fps?: number | undefined;
+  opacity?: number | undefined;
+}>;
 export type ThemeDefinition = Readonly<{
   id: string;
   label: string;
@@ -113,6 +120,8 @@ export type ThemeDefinition = Readonly<{
   managed?: boolean;
   /** Custom styles for web and desktop. */
   css?: string;
+  /** Optional full-window animated WebGL shader backdrop for web and desktop. */
+  backdrop?: ThemeBackdrop;
 }>;
 
 export const T3_CODE_LIGHT_THEME_COLORS: ThemeColors = {
