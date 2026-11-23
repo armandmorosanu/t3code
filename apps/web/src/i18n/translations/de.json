@@ -3241,7 +3241,10 @@
     {
       "t": "span",
       "i": 2,
-      "c": [" ", "auf dem Computer, der diese Seite geöffnet hat"]
+      "c": [
+        " ",
+        "auf dem Computer, der diese Seite geöffnet hat"
+      ]
     }
   ],
   "b2d53b4d1d48fbef": [
@@ -3253,7 +3256,10 @@
     {
       "t": "span",
       "i": 2,
-      "c": [" ", "· wer es ausführt, erhält diesen Zugriff"]
+      "c": [
+        " ",
+        "· wer es ausführt, erhält diesen Zugriff"
+      ]
     }
   ],
   "c54cc9c75db9dc58": "Genehmige nur eine Anmeldung, die du gerade selbst gestartet hast.",
@@ -13287,5 +13293,9 @@
   "5fa1bf9356566f49": "Öffne den Chat, aus dem diese Aufnahme stammt, und versuche es erneut.",
   "fe58cbefbe807434": "Versuche fehlgeschlagene Datei-Uploads erneut oder entferne sie, bevor du diesen Prompt ablegst",
   "987dc6b9898eff50": "Workflow-Lauf",
-  "cc33fdbe7deb587e": "Wähle zuerst einen Lauf aus"
+  "cc33fdbe7deb587e": "Wähle zuerst einen Lauf aus",
+  "78ceb92a5b33a779": "Befehl nicht ausgeführt",
+  "440210447ea2814b": "Du hast hier keine Berechtigung, Befehle auszuführen.",
+  "bc84f52ae9af5493": "Sende zuerst eine Nachricht; Befehle laufen in einem bestehenden Thread.",
+  "50769d067d003ec9": "Der Befehl konnte nicht ausgeführt werden."
 }

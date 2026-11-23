@@ -3240,7 +3240,10 @@
     {
       "t": "span",
       "i": 2,
-      "c": [" ", "no computador que abriu esta página"]
+      "c": [
+        " ",
+        "no computador que abriu esta página"
+      ]
     }
   ],
   "b2d53b4d1d48fbef": [
@@ -3252,7 +3255,10 @@
     {
       "t": "span",
       "i": 2,
-      "c": [" ", "· quem executar recebe este acesso"]
+      "c": [
+        " ",
+        "· quem executar recebe este acesso"
+      ]
     }
   ],
   "c54cc9c75db9dc58": "Aprove apenas um login que você acabou de iniciar.",
@@ -13287,5 +13293,9 @@
   "5fa1bf9356566f49": "Abra o chat de onde veio esta captura e tente novamente.",
   "fe58cbefbe807434": "Tente novamente ou remova os uploads de arquivos que falharam antes de guardar este prompt",
   "987dc6b9898eff50": "Execução do fluxo de trabalho",
-  "cc33fdbe7deb587e": "Selecione uma execução primeiro"
+  "cc33fdbe7deb587e": "Selecione uma execução primeiro",
+  "78ceb92a5b33a779": "Comando não executado",
+  "440210447ea2814b": "Você não tem permissão para executar comandos aqui.",
+  "bc84f52ae9af5493": "Envie uma mensagem primeiro; os comandos são executados em uma conversa existente.",
+  "50769d067d003ec9": "Não foi possível executar o comando."
 }
