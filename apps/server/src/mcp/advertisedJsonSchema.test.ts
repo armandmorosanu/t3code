@@ -136,3 +136,17 @@ it("advertises null for t3_queue beforeRunId, which moves a queued message to th
     anyOf: [{ type: "string" }, { type: "null" }],
   });
 });
+
+it("advertises the theme cell size tuple with an items schema for Gemini", () => {
+  expect(advertisedJsonSchema(ThemeToolkit.tools.t3_theme_set)).toHaveProperty(
+    "properties.theme.properties.backdrop.properties.cellSize",
+    {
+      type: "array",
+      minItems: 2,
+      maxItems: 2,
+      items: {
+        anyOf: [{ type: "number" }, { type: "string", enum: ["Infinity", "-Infinity", "NaN"] }],
+      },
+    },
+  );
+});
