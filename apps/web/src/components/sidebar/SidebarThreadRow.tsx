@@ -27,6 +27,7 @@ import {
 import { type EnvironmentThreadSearchMatch } from "@t3tools/client-runtime/state/thread-search";
 import {
   formatWorkingDurationLabel,
+  promptCacheColdAtMs,
   resolveThreadProviderStack,
   workingDurationShownMs,
 } from "@t3tools/client-runtime/state/models";
@@ -57,6 +58,7 @@ import {
   GitBranchIcon,
   PinIcon,
   PinOffIcon,
+  SnowflakeIcon,
   SquarePenIcon,
   TerminalIcon,
   Undo2Icon,
@@ -1284,6 +1286,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
       ? snoozeGateExpiryMs + 50
       : null;
   const snoozeGateOpened = useDeadlinePassed(snoozeGateOpensAt);
+  const promptCacheCold = useDeadlinePassed(promptCacheColdAtMs(thread));
   if (snoozeGateOpened && snoozeGateOpensAt !== null) {
     setSnoozeGateClock({ key: snoozeGateKey, now: new Date(snoozeGateOpensAt).toISOString() });
   }
@@ -1549,6 +1552,25 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
   const hostPressureIcon = (
     <SidebarThreadHostPressureIcon environmentId={thread.environmentId} threadId={thread.id} />
   );
+
+  const cacheColdIndicator = promptCacheCold ? (
+    <SharedTooltipTrigger
+      render={
+        <span
+          role="img"
+          aria-label={gt("Prompt cache expired")}
+          className="inline-flex shrink-0 text-info-foreground"
+        />
+      }
+      label={
+        <>
+          <T>Prompt cache expired. The next message re-reads the whole conversation uncached.</T>
+        </>
+      }
+    >
+      <SnowflakeIcon aria-hidden className="size-3" />
+    </SharedTooltipTrigger>
+  ) : null;
 
   const environmentIcon = (
     <EnvironmentMachineIcon
@@ -1988,6 +2010,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
             ) : null}
             {pinIndicator}
             {hostPressureIcon}
+            {cacheColdIndicator}
             {multiline || !shows("terminals") ? null : terminalStatusIcon}
             {multiline || !shows("issues") ? null : issueBadge}
             {isRegeneratingTitle ? (
@@ -2212,6 +2235,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
                   label for the wider row controls. */}
               {pinIndicator}
               {hostPressureIcon}
+              {cacheColdIndicator}
               {renderLine("top", topTokens.slice(leadingTopTokens))}
             </div>
             {sortable?.isDragging ? (

@@ -25002,5 +25002,10 @@
   ],
   "fff1c3d17603f394": "Ce fournisseur accepte un ID de relecteur mais ne peut pas lister les candidats.",
   "fffe0c4762768026": "Tout réinitialiser",
-  "fffee9da1a1944db": "La préférence de l’appareil a été enregistrée. Mettez à jour les anciens serveurs d’environnement pour l’y appliquer."
+  "fffee9da1a1944db": "La préférence de l’appareil a été enregistrée. Mettez à jour les anciens serveurs d’environnement pour l’y appliquer.",
+  "3b4bce336a7ab8a2": "Send to a thread whose cache expired?",
+  "e73196c68e9de86b": "Its prompt cache expired, so this message re-reads the whole conversation at the uncached input price.",
+  "d88bba07909897af": "Send anyway",
+  "8abcfbcb9dd50971": "Its prompt cache expired, so this message re-reads the whole conversation at the uncached input price. Start new conversation sends a summary of this thread instead, losing some detail.",
+  "41703fb049d6701f": "Start new conversation"
 }
