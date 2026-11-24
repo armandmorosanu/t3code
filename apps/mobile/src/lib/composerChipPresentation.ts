@@ -28,6 +28,7 @@ interface ContextChipPresentation {
 const CONTEXT_CHIP_PRESENTATIONS = {
   // Attachments take the text's color: their tiles show them, the words only name them.
   image: { icon: "image" },
+  "git-ref": { accent: "#0090cd", icon: "git-branch" },
   video: { icon: "film" },
   file: { icon: null },
   mention: { accent: "#0096af", icon: null },

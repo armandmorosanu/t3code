@@ -7,6 +7,7 @@ import type { MarkdownExtensions } from "~/markdown/wordsHast";
 import { part, plural, T, useGT, useMessages, Var } from "gt-react";
 import { findRevealRef } from "./markdownFindContext";
 import {
+  ComposerContextId,
   type EnvironmentId,
   isThreadMoveMessage,
   type MessageId,
@@ -105,6 +106,7 @@ import {
 import { pastedSecretReferenceFiles } from "@t3tools/client-runtime/secret-request";
 import { SavedSecretChip } from "./SavedSecretChip";
 import { UserMessageContextReferenceChip } from "./UserMessageContextChips";
+import { GitRefContextChip } from "../GitRefContextChip";
 import {
   LONE_IMAGE_MIN_SIDE_PX,
   loneImageFrameSize,
@@ -896,6 +898,20 @@ function UserTimelineRow({
     event.clipboardData.setData(COMPOSER_CONTEXT_CLIPBOARD_MIME, fragment);
   };
   const renderContextReference = (reference: ChatMarkdownContextReference) => {
+    if (reference.gitRef) {
+      return (
+        <GitRefContextChip
+          target={reference.gitRef}
+          label={reference.label}
+          source={formatComposerContextReference({
+            ...reference,
+            contextId: ComposerContextId.make(reference.contextId),
+          })}
+          threadRef={ctx.threadRef}
+          {...(ctx.markdownCwd ? { cwd: ctx.markdownCwd } : {})}
+        />
+      );
+    }
     const record = asKnownContextRecord(resolvedContext.recordsById.get(reference.contextId));
     if (record?.kind === "file" && userAudio.some((file) => file.id === record.attachmentId))
       return null;

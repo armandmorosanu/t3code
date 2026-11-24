@@ -12,15 +12,30 @@ import {
   getOrCreateComposerDraftPayloads,
 } from "./chat/composerDraftHistoryCache";
 
-import { EnvironmentId, MessageId, type ServerProviderSkill, ThreadId } from "@t3tools/contracts";
+import {
+  ComposerContextId,
+  type ComposerContextRecord,
+  EnvironmentId,
+  MessageId,
+  type ServerProviderSkill,
+  ThreadId,
+} from "@t3tools/contracts";
 import { serializeAssistantCitation } from "@t3tools/shared/assistantCitations";
+import {
+  COMPOSER_CONTEXT_CLIPBOARD_MIME,
+  encodeComposerContextFragment,
+} from "@t3tools/shared/composerContextClipboard";
+import {
+  composerGitRefItems,
+  formatComposerContextReference,
+} from "@t3tools/shared/composerContextReferences";
 import type { Editor } from "@tiptap/core";
 import { closeHistory } from "@tiptap/pm/history";
 import { AllSelection, TextSelection } from "@tiptap/pm/state";
 import { createElement, createRef, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { describe, expect, it, vi } from "vite-plus/test";
-import { userEvent } from "vite-plus/test/browser";
+import { cdp, page, userEvent } from "vite-plus/test/browser";
 
 import "~/index.css";
 import { OwnerWindowContext } from "~/lib/ownerWindow";
@@ -145,6 +160,21 @@ async function mountEditor(...props: Parameters<typeof composer>) {
     },
   });
 }
+
+it("opens the details of a Git chip restored from the draft text", async () => {
+  const cwd = "C:\\projects\\branch (test)";
+  const [branch] = composerGitRefItems(
+    [{ name: "feature/search", isDefault: false, current: false, worktreePath: null }],
+    EnvironmentId.make("local"),
+    cwd,
+    { branch: "Branch", worktree: "Worktree" },
+  );
+  const text = `Compare ${branch!.reference} `;
+  await using screen = await mountEditor(text);
+  await screen.getByRole("button", { name: /refs\/heads\/feature\/search/ }).click();
+  await expect.element(page.getByRole("dialog").getByText(cwd, { exact: true })).toBeVisible();
+  expect(serializeEditorDoc(screen.editor.state.doc).value).toBe(text);
+});
 
 async function replaceDomText(editor: Editor, text: string, isComposing = false) {
   await act(async () => {

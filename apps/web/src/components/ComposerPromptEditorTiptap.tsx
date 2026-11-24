@@ -130,6 +130,8 @@ import {
   markAsCompositionReplace,
 } from "~/composer-undo-grouping";
 import { collectInlineContextIds } from "~/lib/composerContextReferences";
+import { collectComposerContextReferences } from "@t3tools/shared/composerContextReferences";
+import { GitRefContextChip } from "./GitRefContextChip";
 import { resolveDiffThemeName } from "~/lib/diffRendering";
 import { isElementOfAnyWindow } from "~/lib/ownerWindow";
 import { isRichTextFormattingShortcut } from "~/keybindings";
@@ -793,6 +795,10 @@ const ComposerContextReferenceExtension = Node.create({
 });
 
 function ComposerContextReferenceNodeView({ node, editor, getPos, deleteNode }: NodeViewProps) {
+  const source = String(node.attrs.source ?? "");
+  const label = String(node.attrs.label ?? "");
+  const gitRef =
+    node.attrs.kind === "git-ref" ? collectComposerContextReferences(source)[0]?.gitRef : undefined;
   return (
     <NodeViewWrapper
       as="span"
@@ -813,12 +819,16 @@ function ComposerContextReferenceNodeView({ node, editor, getPos, deleteNode }: 
         editor.commands.deleteRange({ from: pos, to: pos + node.nodeSize });
       }}
     >
-      <ComposerContextReferenceChip
-        onRemove={deleteNode}
-        kind={(node.attrs.kind as string) ?? ""}
-        contextId={(node.attrs.contextId as string) ?? ""}
-        label={(node.attrs.label as string) ?? ""}
-      />
+      {gitRef ? (
+        <GitRefContextChip target={gitRef} label={label} source={source} />
+      ) : (
+        <ComposerContextReferenceChip
+          onRemove={deleteNode}
+          kind={(node.attrs.kind as string) ?? ""}
+          contextId={(node.attrs.contextId as string) ?? ""}
+          label={label}
+        />
+      )}
     </NodeViewWrapper>
   );
 }
