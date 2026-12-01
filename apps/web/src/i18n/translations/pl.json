@@ -13295,5 +13295,19 @@
   "5fa1bf9356566f49": "Otwórz czat, z którego pochodzi ten zrzut ekranu lub nagranie, i spróbuj ponownie.",
   "fe58cbefbe807434": "Ponów albo usuń nieudane przesyłanie plików przed odłożeniem tego promptu",
   "987dc6b9898eff50": "Uruchomienie przepływu pracy",
-  "cc33fdbe7deb587e": "Najpierw wybierz uruchomienie"
+  "cc33fdbe7deb587e": "Najpierw wybierz uruchomienie",
+  "78ceb92a5b33a779": "Polecenie nie zostało uruchomione",
+  "440210447ea2814b": "Nie masz uprawnień do uruchamiania poleceń tutaj.",
+  "bc84f52ae9af5493": "Najpierw wyślij wiadomość; polecenia działają w istniejącym wątku.",
+  "50769d067d003ec9": "Nie udało się uruchomić polecenia.",
+  "7a48724aadf54862": "Drzewo robocze {name}",
+  "eb40135573828cb9": "Otwórz commit",
+  "c7e4f052c3d6c066": "Otwórz pliki",
+  "a56dcfea20375808": "Wysłać do wątku, którego pamięć podręczna wygasła?\nJego pamięć podręczna promptu wygasła, więc ta wiadomość ponownie odczyta całą rozmowę po cenie bez pamięci podręcznej.",
+  "a40bb5bf145d8564": "Wysłać do wątku, którego pamięć podręczna wygasła?\nJego pamięć podręczna promptu wygasła, więc ta wiadomość ponownie odczyta całą rozmowę ({tokens} tokenów) po cenie bez pamięci podręcznej.",
+  "fbcc655f2f519d29": "Pamięć podręczna promptu wygasła",
+  "f87422be34aaae08": "Pamięć podręczna promptu wygasła. Następna wiadomość odczyta całą rozmowę bez pamięci podręcznej.",
+  "64cf102b878f07a0": "Rozpoczęcie nowej rozmowy wysyła zamiast tego podsumowanie tego wątku, tracąc część szczegółów.",
+  "d88bba07909897af": "Wyślij mimo to",
+  "41703fb049d6701f": "Rozpocznij nową rozmowę"
 }
