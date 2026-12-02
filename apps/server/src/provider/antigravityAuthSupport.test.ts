@@ -30,6 +30,7 @@ import {
   isAntigravitySignInRequiredError,
   makeAntigravityStderrHandler,
   makeAntigravityStdoutTransform,
+  migrateLegacyAntigravityProfileDirectory,
   antigravityLoginResponse,
   parseAntigravityAuthorizationUrl,
   prepareAntigravityProfile,
@@ -168,12 +169,35 @@ describe("Antigravity process environment", () => {
         "/userdata",
         ProviderInstanceId.make("Antigravity"),
       );
-      expect(first.profile).toBe(
+      expect(first.profile).toBe("/userdata/providers/antigravity/ac0a3dfd6ddd");
+      expect(first.legacyProfile).toBe(
         "/userdata/providers/antigravity/ac0a3dfd6dddb20962cecff6ee5fe65e19d3923be20e52c5ab52ff877f7e4c32",
       );
       expect(first.profile.toLowerCase()).not.toBe(second.profile.toLowerCase());
       expect(first.runtimeTemp.toLowerCase()).not.toBe(second.runtimeTemp.toLowerCase());
     }).pipe(Effect.provide(Layer.mergeAll(NodeCrypto.layer, NodePath.layerPosix))),
+  );
+
+  it.effect("migrates a legacy 64-char profile directory to the shortened path", () =>
+    Effect.gen(function* () {
+      const fs = yield* FileSystem.FileSystem;
+      const path = yield* Path.Path;
+      const stateDir = yield* fs.makeTempDirectoryScoped();
+      const directories = yield* resolveAntigravityInstanceDirectories(
+        stateDir,
+        ProviderInstanceId.make("antigravity"),
+      );
+      const tokenFile = path.join(directories.legacyProfile, "antigravity-acp", "token.json");
+      yield* fs.makeDirectory(path.dirname(tokenFile), { recursive: true });
+      yield* fs.writeFileString(tokenFile, '{"ok":true}');
+
+      yield* migrateLegacyAntigravityProfileDirectory(directories);
+
+      expect(yield* fs.exists(directories.legacyProfile)).toBe(false);
+      expect(
+        yield* fs.readFileString(path.join(directories.profile, "antigravity-acp", "token.json")),
+      ).toBe('{"ok":true}');
+    }).pipe(Effect.provide(Layer.mergeAll(NodeCrypto.layer, NodeServices.layer))),
   );
 });
 
