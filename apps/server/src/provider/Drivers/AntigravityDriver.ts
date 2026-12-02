@@ -73,6 +73,7 @@ import {
   buildAntigravityAcpSpawnInput,
   isAntigravitySignInRequiredError,
   prepareAntigravityProfile,
+  migrateLegacyAntigravityProfileDirectory,
   resolveAntigravityInstanceDirectories,
   type AntigravityAuthConfig,
 } from "../antigravityAuthSupport.ts";
@@ -441,6 +442,9 @@ export const AntigravityDriver: ProviderDriver<
             cause,
           }),
       ),
+    );
+    yield* migrateLegacyAntigravityProfileDirectory(directories).pipe(
+      Effect.provideService(FileSystem.FileSystem, fileSystem),
     );
     const profileDirectory = directories.profile;
     // Only a session reports whether agy offers Auto, so keep the last answer across restarts.

@@ -177,21 +177,56 @@ export function isAntigravitySignInRequiredError(error: unknown): boolean {
 
 export interface AntigravityInstanceDirectories {
   readonly profile: string;
+  /** Pre-shortening 64-char hash folder, migrated to `profile` on startup. */
+  readonly legacyProfile: string;
   /** Per-process temp folders from earlier releases; the driver only sweeps leftovers here. */
   readonly runtimeTemp: string;
 }
 
-/** Hashes the instance ID so case-only differences stay separate on case-insensitive filesystems. */
+/**
+ * Hashes the instance ID so case-only differences stay separate on case-insensitive filesystems,
+ * truncated to 12 hex chars so Windows Git worktree paths stay under Git's $GIT_DIR length limit.
+ */
 export const resolveAntigravityInstanceDirectories = Effect.fn(
   "resolveAntigravityInstanceDirectories",
 )(function* (stateDir: string, instanceId: ProviderInstanceId) {
   const digest = yield* Digest.Digest;
   const path = yield* Path.Path;
   const key = Hex.encode(yield* digest.digest(Digest.sha256, new TextEncoder().encode(instanceId)));
+  const shortKey = key.slice(0, 12);
   return {
-    profile: path.join(stateDir, "providers", "antigravity", key),
-    runtimeTemp: path.join(stateDir, "antigravity-tmp", key.slice(0, 12)),
+    profile: path.join(stateDir, "providers", "antigravity", shortKey),
+    legacyProfile: path.join(stateDir, "providers", "antigravity", key),
+    runtimeTemp: path.join(stateDir, "antigravity-tmp", shortKey),
   } satisfies AntigravityInstanceDirectories;
+});
+
+/** Renames an existing 64-char profile directory into the shortened path so sign-ins and sessions survive. */
+export const migrateLegacyAntigravityProfileDirectory = Effect.fn(
+  "migrateLegacyAntigravityProfileDirectory",
+)(function* (
+  directories: AntigravityInstanceDirectories,
+): Effect.fn.Return<void, never, FileSystem.FileSystem> {
+  const fs = yield* FileSystem.FileSystem;
+  if (directories.legacyProfile === directories.profile) return;
+  const exists = (target: string) => fs.exists(target).pipe(Effect.orElseSucceed(() => false));
+  if (yield* exists(directories.profile)) return;
+  if (!(yield* exists(directories.legacyProfile))) return;
+  yield* fs.rename(directories.legacyProfile, directories.profile).pipe(
+    Effect.catch((error) =>
+      exists(directories.profile).pipe(
+        Effect.flatMap((present) =>
+          present
+            ? Effect.void
+            : Effect.logWarning("Could not migrate legacy Antigravity profile directory.", {
+                from: directories.legacyProfile,
+                to: directories.profile,
+                error,
+              }),
+        ),
+      ),
+    ),
+  );
 });
 
 function quoteBrowserArgument(value: string): string {
